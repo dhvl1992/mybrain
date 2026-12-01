@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MyBrain · dhvl1992</title>
 <meta name="description" content="Personal tasks and notes">
-<meta name="theme-color" content="#fafafa">
-<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#121214">
+<meta name="color-scheme" content="dark">
 <link rel="manifest" href="/manifest.json"> <!-- one installable app (dhvl1992) for everything -->
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-  /* ---------- Design tokens — same values as /theme.css (DESIGN.md). Always light, like every dhvl1992 app. ---------- */
+  /* ---------- Design tokens — same values as /theme.css (DESIGN.md). Gold on charcoal, like every dhvl1992 app. ---------- */
   :root {
-    --bg: #fafafa; --surface: #ffffff; --surface-2: #efefef;
-    --text: #111111; --muted: #757575; --faint: #a6a6a6;
-    --border: #ececec; --accent: #3366ee; --accent-soft: #e8eefd;
-    --danger: #c2562a; --danger-soft: #fbefe8; --warn: #c2562a;
-    --radius: 16px; --shadow: 0 1px 2px rgba(0,0,0,.03), 0 6px 20px rgba(0,0,0,.04);
-    color-scheme: only light;
+    --bg: #121214; --surface: #18181b; --surface-2: #1f1f23;
+    --text: #ece7dd; --muted: #958f85; --faint: #6b665e;
+    --border: rgba(201,169,110,.16); --accent: #c9a96e; --accent-soft: rgba(201,169,110,.10);
+    --danger: #d98b6f; --danger-soft: rgba(217,139,111,.10); --warn: #d98b6f;
+    --radius: 2px; --shadow: 0 0 0 1px rgba(201,169,110,.16);
+    color-scheme: dark;
   }
 
   /* ---------- Base ---------- */
@@ -256,7 +256,7 @@
   textarea.pbody { min-height: 220px; border-radius: 0; border-top: 1px solid var(--border); padding: 16px 8px; overflow: hidden; }
   select.pinput { appearance: auto; cursor: pointer; }
   select.pinput option { background: var(--surface); color: var(--text); }
-  input[type="date"].pinput { color-scheme: light; }
+  input[type="date"].pinput { color-scheme: dark; }
   #rTitle { word-wrap: break-word; }
   .item { align-items: center; }
   .item-main { cursor: pointer; }
@@ -303,6 +303,75 @@
   .lpage-card { border-left: 0; }
   .ptitle { font-weight: 500; letter-spacing: -.015em; }
   .tname, .item-title { font-weight: 500; }
+  /* ---------- Gold-on-charcoal layer (DESIGN.md): Montserrat, caps for headings/buttons, hairlines, gold line inputs ---------- */
+  body { font-family: var(--font, "Montserrat", system-ui, sans-serif); font-size: 15px; letter-spacing: .01em;
+         background: var(--page, var(--bg)) fixed, var(--bg); }
+  header { padding-top: 48px; }
+  h1 { font-size: 20px; font-weight: 300; text-transform: uppercase; letter-spacing: .24em; }
+  .sub { font-size: 12px; margin-top: 8px; letter-spacing: .02em; }
+  .label, .grid2 label, .lfield > span { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .18em; }
+  .btn { border-radius: 2px; height: 48px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .18em;
+         background: transparent; border: 1px solid rgba(236,231,221,.16); color: var(--text); }
+  .btn-primary { background: transparent; color: var(--accent); border-color: var(--accent); }
+  .btn-primary:active, .btn:active { background: rgba(201,169,110,.12); }
+  .btn-secondary { background: transparent; border: 1px solid rgba(236,231,221,.16); }
+  .btn-danger { background: transparent; border: 1px solid rgba(217,139,111,.4); }
+  .icon-btn { background: transparent; border: 1px solid var(--border); border-radius: 2px; color: var(--muted); }
+  /* inputs = the gold line */
+  .field { background: transparent; border: 0; border-bottom: 1px solid rgba(201,169,110,.42); border-radius: 0; padding-left: 2px; padding-right: 2px; }
+  .field:focus { box-shadow: 0 1px 0 0 var(--accent); border-bottom-color: var(--accent); }
+  textarea.field { border: 0; box-shadow: inset 0 0 0 1px var(--border); border-radius: 2px; padding: 14px; }
+  textarea.field:focus { box-shadow: inset 0 0 0 1px var(--accent); }
+  .search svg { left: 2px; } .search input { padding-left: 30px; }
+  /* switch: words on a hairline, chosen one gets the gold underline */
+  .seg { background: none; border-radius: 0; padding: 0; box-shadow: inset 0 -1px 0 var(--border); }
+  .seg button { border-radius: 0; height: 40px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .16em; }
+  .seg button.on { background: none; color: var(--accent); box-shadow: inset 0 -1px 0 var(--accent); }
+  /* lists */
+  .group, .ltable-wrap { background: transparent; border-radius: 3px; box-shadow: var(--shadow); }
+  .item { border-top-color: rgba(255,255,255,.04); padding: 14px 16px; }
+  .item-title { font-weight: 400; }
+  .item:hover, .lt-row:hover, .bcard:hover, .ltable tr:hover td { background: rgba(201,169,110,.04); }
+  .item.sel, .lt-row.sel, .bcard.sel, .ltable tr.sel td { background: rgba(201,169,110,.06); }
+  .chip { border-radius: 2px; background: transparent; box-shadow: inset 0 0 0 1px var(--border); font-size: 11px; letter-spacing: .04em; }
+  .chip.overdue, .chip.high { background: transparent; box-shadow: inset 0 0 0 1px rgba(217,139,111,.45); }
+  .chip.today { background: transparent; box-shadow: inset 0 0 0 1px rgba(201,169,110,.55); }
+  .check { width: 20px; height: 20px; border-width: 1px; border-color: rgba(201,169,110,.5); }
+  .check:checked { background: transparent; border-color: var(--accent); }
+  .check:checked::after { border-color: var(--accent); }
+  .check.prio-1 { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201,169,110,.12); }
+  .lists button, .tchip { background: transparent; box-shadow: inset 0 0 0 1px var(--border); border-radius: 2px; font-size: 11px;
+                          text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+  .lists button.on, .tchip.on { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .notice { background: transparent; box-shadow: inset 1px 0 0 var(--accent); border-radius: 0; padding: 4px 0 4px 14px; }
+  .mini, .ftype, select.chip-select { background: transparent; border: 1px solid var(--border); border-radius: 2px; }
+  .ltable th { background: transparent; font-size: 10px; text-transform: uppercase; letter-spacing: .16em; }
+  .bcol { background: transparent; box-shadow: inset 0 0 0 1px var(--border); border-radius: 3px; }
+  .bhead { font-size: 11px; text-transform: uppercase; letter-spacing: .16em; font-weight: 500; }
+  .bcard { background: rgba(255,255,255,.02); border-radius: 2px; font-weight: 400; }
+  .lt-row, .tname { font-weight: 400; }
+  .badge { background: var(--accent); color: #121214; }
+  /* bottom tabs */
+  nav.tabs { background: rgba(18,18,20,.86); border-top: 1px solid var(--border); }
+  nav.tabs button { font-size: 10px; text-transform: uppercase; letter-spacing: .16em; }
+  nav.tabs button.on { color: var(--accent); }
+  /* toast, sheets, side page */
+  #toast { background: var(--surface); color: var(--text); border-radius: 2px; box-shadow: 0 0 0 1px var(--border), 0 12px 30px rgba(0,0,0,.5);
+           font-size: 13px; font-weight: 400; letter-spacing: .02em; }
+  .sheet { background: rgba(0,0,0,.6); }
+  .sheet-card { background: var(--surface); border-radius: 3px 3px 0 0; box-shadow: 0 -1px 0 var(--border); }
+  .sheet-head { font-size: 12px; text-transform: uppercase; letter-spacing: .2em; font-weight: 400; }
+  .lpage-card { background: var(--surface); box-shadow: -1px 0 0 var(--border), -20px 0 40px rgba(0,0,0,.45); }
+  .ptitle { font-weight: 300; letter-spacing: .01em; }
+  .pinput:hover { background: rgba(255,255,255,.03); }
+  .pinput:focus { background: transparent; box-shadow: 0 1px 0 0 var(--accent); border-radius: 0; }
+  .fname:focus { background: transparent; }
+  .linkbtn { font-size: 11px; text-transform: uppercase; letter-spacing: .16em; }
+  .linkbtn:hover { background: none; color: var(--accent); }
+  .pbody { font-size: 15px; line-height: 1.75; }
+  .login .field { margin-top: 14px; }
+  .item.note { background: transparent; color: inherit; font-size: inherit; border-radius: 0; padding: 14px 16px; } /* a note row, not the shared warning box */
+  @media (max-width: 799px) { .lpage-card { box-shadow: none; } }
 </style>
 </head>
 <body>
