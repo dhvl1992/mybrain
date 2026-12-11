@@ -1,40 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--h:265">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MyBrain · dhvl1992</title>
 <meta name="description" content="Personal tasks and notes">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1c122b">
+<meta name="color-scheme" content="dark">
 <link rel="manifest" href="/manifest.json"> <!-- one installable app (dhvl1992) for everything -->
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-  /* ---------- Design tokens — same values as /theme.css (DESIGN.md). iPhone-style, light or dark with the phone, like every dhvl1992 app. ---------- */
+  /* ---------- Design tokens — same formulas as /theme.css (DESIGN.md): the "Stage" look, all colours from one hue (--h, set on <html>). ---------- */
   :root {
-    --bg: #f2f2f7; --surface: #ffffff; --surface-2: rgba(118,118,128,.12);
-    --text: #1c1c1e; --muted: #6e6e73; --faint: #aeaeb2;
-    --border: rgba(60,60,67,.14); --accent: #007aff; --accent-soft: rgba(0,122,255,.10);
-    --danger: #d70015; --danger-soft: rgba(255,59,48,.09); --warn: #d70015;
-    --radius: 14px; --shadow: 0 1px 2px rgba(0,0,0,.04);
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #000000; --surface: #1c1c1e; --surface-2: rgba(118,118,128,.24);
-      --text: #f2f2f7; --muted: #98989f; --faint: #636366;
-      --border: rgba(84,84,88,.55); --accent: #0a84ff; --accent-soft: rgba(10,132,255,.16);
-      --danger: #ff6961; --danger-soft: rgba(255,69,58,.14); --warn: #ff6961;
-      --shadow: none;
-    }
+    --h: 265;
+    --bg: hsl(var(--h) 42% 12%); --surface: hsl(var(--h) 30% 18%); --surface-2: rgba(255,255,255,.08);
+    --text: #f7f3ea; --muted: hsl(var(--h) 14% 74%); --faint: hsl(var(--h) 10% 54%);
+    --border: rgba(255,255,255,.10); --accent: hsl(var(--h) 92% 74%); --accent-soft: hsl(var(--h) 92% 74% / .16); --on-accent: #12141c;
+    --danger: #ff9b8f; --danger-soft: rgba(255,120,105,.14); --warn: #ff9b8f;
+    --radius: 16px; --shadow: 0 0 0 1px rgba(255,255,255,.12);
+    /* names the shared top bar reads */
+    --ink: var(--text); --soft: var(--surface-2); --line: var(--border); --edge: rgba(255,255,255,.12); --bar: hsl(var(--h) 42% 10% / .72);
+    color-scheme: dark;
   }
 
   /* ---------- Base ---------- */
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { background: radial-gradient(1200px 700px at 78% -10%, hsl(var(--h) 70% 34% / .5), transparent 60%), radial-gradient(900px 600px at -10% 110%, hsl(var(--h) 60% 24% / .35), transparent 60%), var(--bg); background-attachment: fixed; min-height: 100dvh; }
   body { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
          padding-bottom: calc(72px + env(safe-area-inset-bottom)); -webkit-font-smoothing: antialiased; }
   button, input, textarea, select { font: inherit; color: inherit; }
@@ -101,7 +95,7 @@
   .check { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border: 2px solid var(--faint);
            border-radius: 50%; cursor: pointer; flex: none; display: grid; place-items: center; transition: all .15s; }
   .check:checked { background: var(--accent); border-color: var(--accent); }
-  .check:checked::after { content: ""; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+  .check:checked::after { content: ""; width: 5px; height: 10px; border: solid var(--on-accent); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
   .check.prio-1 { border-color: var(--danger); }
   .check.square { border-radius: 6px; }
 
@@ -120,7 +114,7 @@
                     font-size: 11px; font-weight: 600; color: var(--faint); cursor: pointer; position: relative; }
   nav.tabs button.on { color: var(--text); }
   .badge { position: absolute; top: 4px; left: calc(50% + 8px); min-width: 17px; height: 17px; padding: 0 5px; border-radius: 9px;
-           background: var(--danger); color: #fff; font-size: 10px; line-height: 17px; }
+           background: var(--danger); color: var(--on-accent); font-size: 10px; line-height: 17px; }
 
   /* ---------- Toast ---------- */
   #toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);
@@ -285,7 +279,7 @@
   .lists { margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
   h1 { font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
   .btn { border-radius: 999px; font-weight: 500; border: 0; height: 48px; }
-  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
   .btn-secondary, .btn-danger { background: var(--surface-2); border: 0; }
   .icon-btn { border: 0; background: var(--surface-2); border-radius: 50%; width: 40px; height: 40px; }
   .field { background: var(--surface-2); border: 0; }
@@ -297,7 +291,7 @@
   .chip { border-radius: 999px; }
   .chip.kind, .lists button, select.chip-select, .mini, .ftype { border-color: transparent; }
   .lists button { background: var(--surface-2); font-weight: 500; }
-  .lists button.on { background: var(--text); color: #fff; }
+  .lists button.on { background: var(--text); color: var(--on-accent); }
   .mini { background: var(--surface-2); border-radius: 999px; }
   .notice { border-radius: 16px; }
   nav.tabs button { font-weight: 500; }
@@ -313,11 +307,12 @@
   .lpage-card { border-left: 0; }
   .ptitle { font-weight: 500; letter-spacing: -.015em; }
   .tname, .item-title { font-weight: 500; }
-  /* ---------- iPhone layer (DESIGN.md): large bold title, inset grouped lists, iOS controls, light + dark ---------- */
+  /* ---------- Stage layer (DESIGN.md): serif title, grouped lists, soft controls ---------- */
+  @font-face { font-family: "Literata"; font-weight: 600; font-display: swap; src: url("/fonts/literata-latin-600-normal.woff2") format("woff2"); }
   body { font-family: var(--font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif); font-size: 17px; letter-spacing: -.01em; }
   .wrap { padding: 0 20px; }
   .lists { margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
-  h1 { font-size: 34px; font-weight: 700; letter-spacing: -.025em; }
+  h1 { font-family: "Literata", Georgia, serif; font-size: 34px; font-weight: 600; letter-spacing: -.015em; }
   .sub { font-size: 15px; }
   .label { font-size: 13px; font-weight: 400; letter-spacing: .02em; margin: 24px 16px 6px; }
   .btn { border-radius: 12px; height: 50px; font-weight: 600; }
@@ -329,7 +324,7 @@
   .field:focus { box-shadow: 0 0 0 3px var(--accent-soft), inset 0 0 0 1px var(--accent); }
   .seg { border-radius: 9px; padding: 2px; }
   .seg button { border-radius: 7px; height: 32px; font-size: 13px; }
-  .seg button.on { background: var(--surface); box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04); font-weight: 600; }
+  .seg button.on { background: hsl(var(--h) 26% 32%); box-shadow: 0 2px 8px rgba(0,0,0,.25); font-weight: 600; }
   .group, .ltable-wrap { border-radius: 14px; }
   .item { border-top: .5px solid var(--border); }
   .item:hover, .item.sel { background: var(--surface-2); }
@@ -337,7 +332,7 @@
   .item-title { font-weight: 400; }
   .check { width: 22px; height: 22px; border-width: 1.5px; }
   .check:checked { background: var(--accent); border-color: var(--accent); }
-  .lists button.on, .tchip.on { background: var(--accent); color: #fff; border-color: var(--accent); }  /* works in light AND dark */
+  .lists button.on, .tchip.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   .chip { border-radius: 6px; }
   .bcard { border-radius: 12px; }
   .notice { border-radius: 12px; }
