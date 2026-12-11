@@ -19,7 +19,7 @@
     --text: #f7f3ea; --muted: hsl(var(--h) 14% 74%); --faint: hsl(var(--h) 10% 54%);
     --border: rgba(255,255,255,.10); --accent: hsl(var(--h) 92% 74%); --accent-soft: hsl(var(--h) 92% 74% / .16); --on-accent: #12141c;
     --danger: #ff9b8f; --danger-soft: rgba(255,120,105,.14); --warn: #ff9b8f;
-    --radius: 16px; --shadow: 0 0 0 1px rgba(255,255,255,.12);
+    --radius: 16px; --shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px rgba(255,255,255,.12), 0 14px 30px -16px rgba(0,0,0,.65), 0 2px 6px -2px rgba(0,0,0,.35);
     /* names the shared top bar reads */
     --ink: var(--text); --soft: var(--surface-2); --line: var(--border); --edge: rgba(255,255,255,.12); --bar: hsl(var(--h) 42% 10% / .72);
     color-scheme: dark;
@@ -27,8 +27,10 @@
 
   /* ---------- Base ---------- */
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; background: var(--bg); color: var(--text); }
-  body { background: radial-gradient(1200px 700px at 78% -10%, hsl(var(--h) 70% 34% / .5), transparent 60%), radial-gradient(900px 600px at -10% 110%, hsl(var(--h) 60% 24% / .35), transparent 60%), var(--bg); background-attachment: fixed; min-height: 100dvh; }
+  /* deep field on <html>; <body> see-through so the shared particles (/particles.js) show */
+  html { background: radial-gradient(1200px 700px at 78% -10%, hsl(var(--h) 70% 34% / .5), transparent 60%), radial-gradient(900px 600px at -10% 110%, hsl(var(--h) 60% 24% / .35), transparent 60%), var(--bg); background-attachment: fixed; }
+  html, body { margin: 0; color: var(--text); }
+  body { background: transparent; min-height: 100dvh; }
   body { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
          padding-bottom: calc(72px + env(safe-area-inset-bottom)); -webkit-font-smoothing: antialiased; }
   button, input, textarea, select { font: inherit; color: inherit; }
@@ -279,7 +281,7 @@
   .lists { margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
   h1 { font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
   .btn { border-radius: 999px; font-weight: 500; border: 0; height: 48px; }
-  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary { background: linear-gradient(180deg, hsl(var(--h) 95% 81%), hsl(var(--h) 85% 68%)); color: var(--on-accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 22px -10px hsl(var(--h) 90% 60% / .7); }
   .btn-secondary, .btn-danger { background: var(--surface-2); border: 0; }
   .icon-btn { border: 0; background: var(--surface-2); border-radius: 50%; width: 40px; height: 40px; }
   .field { background: var(--surface-2); border: 0; }
